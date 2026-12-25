@@ -1,0 +1,2 @@
+# A space alone is a context line in a unified patch.
+*.patch -whitespace

@@ -1,5 +1,7 @@
 # K2XMac
 
+The iOS port lives in [iOS/](iOS/README.md). Run its build commands from that directory.
+
 **K2XMac** is a native **macOS Apple Silicon** port of [K2XPC](https://github.com/dodoflump/K2XPC), letting you play **Killzone 2** natively on Apple Silicon Macs using your own copy of the game.
 
 Rather than emulating a PlayStation 3, K2XMac statically recompiles the game's original code into native Apple Silicon machine code on first launch, running directly on macOS with Metal graphics, native audio, hardware video decoding, and full controller support.

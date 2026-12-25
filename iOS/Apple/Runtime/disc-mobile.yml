@@ -1,0 +1,43 @@
+name: K2XiOS
+targets:
+  K2XiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - DiscMobile.mm
+    dependencies:
+      - framework: MoltenVK.xcframework
+        embed: true
+        codeSign: true
+      - sdk: UIKit.framework
+      - sdk: GameController.framework
+      - sdk: AVFAudio.framework
+      - sdk: AudioToolbox.framework
+      - sdk: CoreAudio.framework
+      - sdk: CoreGraphics.framework
+      - sdk: CoreText.framework
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: QuartzCore.framework
+      - sdk: IOSurface.framework
+      - sdk: ImageIO.framework
+      - sdk: IOKit.framework
+      - sdk: VideoToolbox.framework
+      - sdk: CoreMedia.framework
+      - sdk: CoreVideo.framework
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: local.k2xapple.disc
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_CFBundleDisplayName: K2XiOS
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      TARGETED_DEVICE_FAMILY: "1,2"
+      CODE_SIGN_STYLE: Automatic
+      CLANG_ENABLE_OBJC_ARC: YES
+      CLANG_CXX_LANGUAGE_STANDARD: c++20
+      HEADER_SEARCH_PATHS: "$(inherited) $(K2X_RSX_HEADERS)"
+      OTHER_LDFLAGS: '$(inherited) -Wl,-force_load,"$(K2X_DISC_RUNTIME)" "$(K2X_RSX_RUNTIME)" -Wl,-no_compact_unwind'
+      ENABLE_DEBUG_DYLIB: NO
+    scheme: {}
